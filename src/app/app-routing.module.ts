@@ -4,8 +4,9 @@ import { JuntaComponent } from './components/junta/junta.component';
 import { VecinoListComponent } from './components/vecino-list/vecino-list.component';
 
 const routes: Routes = [
-  {path: './app-junta', component: JuntaComponent },
-  {path: './app-vecino-list', component: VecinoListComponent}
+  {path: 'junta', component: JuntaComponent },
+  {path: 'vecino', component: VecinoListComponent},
+  {path: '',redirectTo:'',pathMatch:'full'}
 ];
 
 

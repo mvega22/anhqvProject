@@ -9,7 +9,7 @@ import { VecinoService } from 'src/app/services/vecino.service';
 export class VecinoListComponent implements OnInit{
 
   listaVecinos: any = [];
-  id: number | any;
+  id: number =0;
   nombre: string = "";
   piso: string = "";
   deuda: number = 0;
@@ -21,21 +21,17 @@ export class VecinoListComponent implements OnInit{
   }
 
   anadirVecino(){
-    this.listaVecinos=this.servicio.anadirVecino(this.nombre, this.piso, this.deuda);
-    this.nombre="";
-    this.piso="";
-    this.deuda=0;
+    this.servicio.anadirVecino(this.nombre, this.piso, this.deuda);
+
   }
 
   actualizarVecino(){
-    this.listaVecinos=this.servicio.actualizarVecino(this.id, this.piso);
-    this.nombre="";
-    this.piso="";
-    this.deuda=0;
+    this.servicio.actualizarVecino(this.id, this.piso);
+
   }
 
   eliminarVecino(id: number){
-    this.listaVecinos = this.servicio.eliminarVecino(id);
+    this.servicio.eliminarVecino(id);
   }
 
 }
